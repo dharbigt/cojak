@@ -4,6 +4,10 @@ Cojak is a Flask-based web application that provides comprehensive reference acc
 
 Originally created in 2005 as a PHP application, Cojak has been rewritten in Python/Flask to provide modern, performant access to interconnected Unicode and East Asian linguistic data.
 
+| Radical index | Character detail |
+|:---:|:---:|
+| ![Radical index](screenshots/Screenshot-Index.png) | ![Character detail](screenshots/Screenshot-Zi.png) |
+
 ## Features
 
 ### Character Discovery & Reference
@@ -138,15 +142,15 @@ Cojak uses a pre-populated SQLite database (`instance/cojak.db`) containing:
 
 The compiled database (`instance/cojak.db`, ~113 MB) is **not included in this repository**. It is distributed as compressed SQL table dumps in a companion repository:
 
-> **[cojak-db](https://github.com/YOUR_USERNAME/cojak-db)** — SQL dumps, one file per table, compressed with gzip
+> **[cojak-db](https://github.com/dharbigt/cojak-db)** — SQL dumps, one file per table, compressed with gzip
 
 ```bash
 # After cloning cojak-db alongside this repo:
 mkdir -p instance
-cat cojak-db/*.sql.gz | gunzip | sqlite3 instance/cojak.db
+for f in cojak-db/*.sql.gz; do gunzip -c "$f" | sqlite3 instance/cojak.db; done
 ```
 
-Alternatively, download a pre-built `cojak.db` release from the [cojak-db releases page](https://github.com/YOUR_USERNAME/cojak-db/releases) and place it at `instance/cojak.db`.
+Alternatively, download a pre-built `cojak.db` release from the [cojak-db releases page](https://github.com/dharbigt/cojak-db/releases) and place it at `instance/cojak.db`.
 
 ### Data Format Notes
 
