@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="search-detail">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>{{ title }}</h2>
+        </div>
+    </div>
+    
+    <!-- Unihan Entries Section -->
+    {% if stroke_groups or entries %}
+    <section class="unihan-entries" aria-label="Unihan character definitions">
+        <h3>Unihan Entries</h3>
+        {% for group in stroke_groups %}
+            {% for entry in group.entries %}
+                <div class="cedict-entry">
+                    <p class="cedict-header">
+                        <a href="{{ url_for('zi_detail', codepoint=entry.kUnicode) }}">
+                            <strong>{{ entry.hanzi }}</strong>
+                        </a>
+                        {% if search_mode.startswith('korean_') and entry.korean_plain %}
+                            ({{ entry.korean_plain }})
+                        {% elif search_mode == 'japanese_on_edict' and entry.mandarin %}
+                            ({% set syllables = entry.mandarin.split() %}{% for syl in syllables %}<a href="{{ url_for('search_japanese_on', term=syl) }}">{{ syl }}</a>{% if not loop.last %} {% endif %}{% endfor %})
+                        {% elif search_mode == 'japanese_kun_edict' and entry.mandarin %}
+                            ({% set syllables = entry.mandarin.split() %}{% for syl in syllables %}<a href="{{ url_for('search_japanese_kun', term=syl) }}">{{ syl }}</a>{% if not loop.last %} {% endif %}{% endfor %})
+                        {% elif entry.mandarin %}
+                            ({% set syllables = entry.mandarin.split() %}{% for syl in syllables %}<a href="{{ url_for('search_by_mode', mode='kMandarin_lookup', term=syl) }}">{{ syl }}</a>{% if not loop.last %} {% endif %}{% endfor %})
+                        {% endif %}
+                    </p>
+                    {% if entry.kDefinition %}
+                        <ol>
+                            {% for def in entry.kDefinition.split('/') %}
+                                {% if def.strip() %}
+                                    <li>{{ def.strip() }}</li>
+                                {% endif %}
+                            {% endfor %}
+                        </ol>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </section>
+    {% else %}
+    <div class="no-results">
+        <p>No characters found for "{{ search_term }}".</p>
+    </div>
+    {% endif %}
+    
+    <!-- CEDICT Entries Section (for definition, pinyin lookups) -->
+    {% if search_mode == 'kDefinition_lookup' or search_mode == 'pinyin_lookup' %}
+    <section class="cedict-entries" aria-live="polite">
+        <div id="cedictPrimary"></div>
+        <div id="cedictSecondary"></div>
+        <p id="cedictEmpty" class="cedict-empty">No CEDICT entries found.</p>
+    </section>
+    {% endif %}
+    
+    <!-- EDICT Entries Section (for Japanese on/kun lookups) -->
+    {% if search_mode == 'japanese_on_edict' or search_mode == 'japanese_kun_edict' %}
+    <section class="cedict-entries" aria-live="polite">
+        <div id="edictEntries"></div>
+        <p id="edictEmpty" class="cedict-empty">No EDICT entries found.</p>
+    </section>
+    <!-- Store Unicode codes in a data attribute for JavaScript to use -->
+    <script>
+        window.unicodeCodes = [
+            {% for group in stroke_groups %}
+                {% for entry in group.entries %}
+                    '{{ entry.kUnicode }}',
+                {% endfor %}
+            {% endfor %}
+        ];
+    </script>
+    {% endif %}
+    
+    {% include 'footer.html' %}
+    
+    <script src="{{ url_for('static', filename='js/unihan-slider.js') }}" defer></script>
+    <script>
+        // Fetch CEDICT entries for the search term (only for definition lookup)
+        var searchMode = "{{ search_mode }}";
+        var searchTerm = "{{ search_term }}";
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            if (searchMode === "kDefinition_lookup" || searchMode === "pinyin_lookup" || searchMode === "japanese_on_edict" || searchMode === "japanese_kun_edict") {
+                // Helper function to convert pinyin tone numbers to marks
+                const convertPinyinToneNumbersToMarks = (pinyinStr) => {
+                    if (!pinyinStr) return "";
+                    
+                    const toneMark = {
+                        'a': ['a', 'ā', 'á', 'ǎ', 'à'],
+                        'e': ['e', 'ē', 'é', 'ě', 'è'],
+                        'i': ['i', 'ī', 'í', 'ǐ', 'ì'],
+                        'o': ['o', 'ō', 'ó', 'ǒ', 'ò'],
+                        'u': ['u', 'ū', 'ú', 'ǔ', 'ù'],
+                        'ü': ['ü', 'ǖ', 'ǘ', 'ǚ', 'ǜ'],
+                        'v': ['v', 'ǖ', 'ǘ', 'ǚ', 'ǜ'],
+                    };
+                    
+                    const syllables = pinyinStr.trim().split(/\s+/);
+                    const converted = [];
+                    
+                    syllables.forEach(syllable => {
+                        syllable = syllable.trim().toLowerCase();
+                        if (!syllable) return;
+                        
+                        let toneNum = 0;
+                        if (syllable && /\d$/.test(syllable)) {
+                            toneNum = parseInt(syllable.slice(-1));
+                            syllable = syllable.slice(0, -1);
+                        }
+                        
+                        if (toneNum > 4) toneNum = 0;
+                        
+                        let result = syllable;
+                        if ('a' in toneMark && syllable.includes('a')) {
+                            result = syllable.replace('a', toneMark['a'][toneNum]);
+                        } else if ('e' in toneMark && syllable.includes('e')) {
+                            result = syllable.replace('e', toneMark['e'][toneNum]);
+                        } else if (syllable.includes('ou')) {
+                            result = syllable.replace('ou', toneMark['o'][toneNum] + 'u');
+                        } else {
+                            for (let i = syllable.length - 1; i >= 0; i--) {
+                                if (syllable[i] in toneMark) {
+                                    result = syllable.slice(0, i) + toneMark[syllable[i]][toneNum] + syllable.slice(i + 1);
+                                    break;
+                                }
+                            }
+                        }
+                        converted.push(result);
+                    });
+                    
+                    return converted.join(' ');
+                };
+                
+                // Helper function to format definitions
+                const formatDefinition = (defStr) => {
+                    if (!defStr) return [];
+                    return defStr.split('/').map(s => s.trim()).filter(s => s.length > 0);
+                };
+                
+                // Render function matching unihan-slider.js format
+                const renderCedictEntries = (primary, secondary) => {
+                    const primaryDiv = document.getElementById("cedictPrimary");
+                    const secondaryDiv = document.getElementById("cedictSecondary");
+                    const emptyMsg = document.getElementById("cedictEmpty");
+                    
+                    primaryDiv.innerHTML = "";
+                    secondaryDiv.innerHTML = "";
+                    emptyMsg.style.display = "none";
+                    
+                    if ((!primary || primary.length === 0) && (!secondary || secondary.length === 0)) {
+                        emptyMsg.style.display = "block";
+                        return;
+                    }
+                    
+                    if (primary && primary.length > 0) {
+                        const heading = document.createElement("h3");
+                        heading.textContent = "Primary CEDICT Entries";
+                        primaryDiv.appendChild(heading);
+                        
+                        primary.forEach((entry) => {
+                            const entryDiv = document.createElement("div");
+                            entryDiv.className = "cedict-entry";
+                            
+                            const pinyinConverted = convertPinyinToneNumbersToMarks(entry.cPinyin);
+                            const headerP = document.createElement("p");
+                            headerP.className = "cedict-header";
+                            // Create links for each character
+                            const strongElem = document.createElement("strong");
+                            for (let i = 0; i < entry.hanzi.length; i++) {
+                                const char = entry.hanzi.charAt(i);
+                                const codepoint = char.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+                                const linkElem = document.createElement("a");
+                                linkElem.href = `/zi/${codepoint}`;
+                                linkElem.textContent = char;
+                                strongElem.appendChild(linkElem);
+                            }
+                            headerP.appendChild(strongElem);
+                            // Create links for each pinyin syllable
+                            const syllables = entry.cPinyin.split(/\s+/);
+                            const pinyinContainer = document.createTextNode(" (");
+                            headerP.appendChild(pinyinContainer);
+                            syllables.forEach((syl, index) => {
+                                const sylLink = document.createElement("a");
+                                sylLink.href = `/search/kMandarin_lookup/${encodeURIComponent(syl)}`;
+                                sylLink.textContent = pinyinConverted.split(/\s+/)[index] || syl;
+                                headerP.appendChild(sylLink);
+                                if (index < syllables.length - 1) {
+                                    headerP.appendChild(document.createTextNode(" "));
+                                }
+                            });
+                            headerP.appendChild(document.createTextNode(")"));
+                            entryDiv.appendChild(headerP);
+                            
+                            const definitions = formatDefinition(entry.cDefinition);
+                            if (definitions.length > 0) {
+                                const ol = document.createElement("ol");
+                                definitions.forEach(def => {
+                                    const li = document.createElement("li");
+                                    li.textContent = def;
+                                    ol.appendChild(li);
+                                });
+                                entryDiv.appendChild(ol);
+                            }
+                            
+                            primaryDiv.appendChild(entryDiv);
+                        });
+                    }
+                    
+                    if (secondary && secondary.length > 0) {
+                        const heading = document.createElement("h3");
+                        heading.textContent = "Secondary CEDICT Entries";
+                        secondaryDiv.appendChild(heading);
+                        
+                        secondary.forEach((entry) => {
+                            const entryDiv = document.createElement("div");
+                            entryDiv.className = "cedict-entry";
+                            
+                            const pinyinConverted = convertPinyinToneNumbersToMarks(entry.cPinyin);
+                            const headerP = document.createElement("p");
+                            headerP.className = "cedict-header";
+                            // Create links for each character
+                            const strongElem = document.createElement("strong");
+                            for (let i = 0; i < entry.hanzi.length; i++) {
+                                const char = entry.hanzi.charAt(i);
+                                const codepoint = char.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+                                const linkElem = document.createElement("a");
+                                linkElem.href = `/zi/${codepoint}`;
+                                linkElem.textContent = char;
+                                strongElem.appendChild(linkElem);
+                            }
+                            headerP.appendChild(strongElem);
+                            // Create links for each pinyin syllable
+                            const syllables = entry.cPinyin.split(/\s+/);
+                            const pinyinContainer = document.createTextNode(" (");
+                            headerP.appendChild(pinyinContainer);
+                            syllables.forEach((syl, index) => {
+                                const sylLink = document.createElement("a");
+                                sylLink.href = `/search/kMandarin_lookup/${encodeURIComponent(syl)}`;
+                                sylLink.textContent = pinyinConverted.split(/\s+/)[index] || syl;
+                                headerP.appendChild(sylLink);
+                                if (index < syllables.length - 1) {
+                                    headerP.appendChild(document.createTextNode(" "));
+                                }
+                            });
+                            headerP.appendChild(document.createTextNode(")"));
+                            entryDiv.appendChild(headerP);
+                            
+                            const definitions = formatDefinition(entry.cDefinition);
+                            if (definitions.length > 0) {
+                                const ol = document.createElement("ol");
+                                definitions.forEach(def => {
+                                    const li = document.createElement("li");
+                                    li.textContent = def;
+                                    ol.appendChild(li);
+                                });
+                                entryDiv.appendChild(ol);
+                            }
+                            
+                            secondaryDiv.appendChild(entryDiv);
+                        });
+                    }
+                };
+                
+                // Render function for EDICT entries
+                const renderEdictEntries = (entries) => {
+                    const entriesDiv = document.getElementById("edictEntries");
+                    const emptyMsg = document.getElementById("edictEmpty");
+                    
+                    entriesDiv.innerHTML = "";
+                    emptyMsg.style.display = "none";
+                    
+                    if (!entries || entries.length === 0) {
+                        emptyMsg.style.display = "block";
+                        return;
+                    }
+                    
+                    const heading = document.createElement("h3");
+                    heading.textContent = "EDICT Entries";
+                    entriesDiv.appendChild(heading);
+                    
+                    entries.forEach((entry) => {
+                        const entryDiv = document.createElement("div");
+                        entryDiv.className = "cedict-entry";
+                        
+                        const headerP = document.createElement("p");
+                        headerP.className = "cedict-header";
+                        // Create links for each character
+                        const strongElem = document.createElement("strong");
+                        for (let i = 0; i < entry.hanzi.length; i++) {
+                            const char = entry.hanzi.charAt(i);
+                            const codepoint = char.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+                            const linkElem = document.createElement("a");
+                            linkElem.href = `/zi/${codepoint}`;
+                            linkElem.textContent = char;
+                            strongElem.appendChild(linkElem);
+                        }
+                        headerP.appendChild(strongElem);
+                        // Add kana as linked tokens to the appropriate on/kun lookup
+                        if (entry.cKana) {
+                            const kanaMode = (searchMode === 'japanese_on_edict') ? 'on' : 'kun';
+                            const kanaTokens = entry.cKana.trim().split(/\s+/);
+                            headerP.appendChild(document.createTextNode(' ('));
+                            kanaTokens.forEach((token, index) => {
+                                const kanaLink = document.createElement('a');
+                                kanaLink.href = `/search/japanese/${kanaMode}/${encodeURIComponent(token)}`;
+                                kanaLink.textContent = token;
+                                headerP.appendChild(kanaLink);
+                                if (index < kanaTokens.length - 1) {
+                                    headerP.appendChild(document.createTextNode(' '));
+                                }
+                            });
+                            headerP.appendChild(document.createTextNode(')'));
+                        }
+                        entryDiv.appendChild(headerP);
+                        
+                        const definitions = formatDefinition(entry.cDefinition);
+                        if (definitions.length > 0) {
+                            const ol = document.createElement("ol");
+                            definitions.forEach(def => {
+                                const li = document.createElement("li");
+                                li.textContent = def;
+                                ol.appendChild(li);
+                            });
+                            entryDiv.appendChild(ol);
+                        }
+                        
+                        entriesDiv.appendChild(entryDiv);
+                    });
+                };
+                
+                // For definition and pinyin lookups, fetch CEDICT entries for the search term
+                if ((searchMode === "kDefinition_lookup" || searchMode === "pinyin_lookup") && searchTerm) {
+                    fetch('/cedict/search/' + encodeURIComponent(searchTerm))
+                        .then(response => response.json())
+                        .then(data => {
+                            renderCedictEntries(data.primary, data.secondary);
+                        })
+                        .catch(err => console.error('Error fetching CEDICT:', err));
+                }
+                
+                // For Japanese on/kun lookups, fetch EDICT entries
+                if (searchMode === "japanese_on_edict" || searchMode === "japanese_kun_edict") {
+                    if (window.unicodeCodes && window.unicodeCodes.length > 0) {
+                        // Unihan hits: fetch EDICT entries for those specific characters
+                        const unicodeParam = window.unicodeCodes.join(',');
+                        fetch('/edict/search/by-unicode/' + encodeURIComponent(unicodeParam))
+                            .then(response => response.json())
+                            .then(data => { renderEdictEntries(data.entries); })
+                            .catch(err => console.error('Error fetching EDICT:', err));
+                    } else if (searchTerm) {
+                        // No Unihan hits (e.g. compound kana): search EDICT directly by kana
+                        fetch('/edict/search/' + encodeURIComponent(searchTerm))
+                            .then(response => response.json())
+                            .then(data => { renderEdictEntries(data.entries); })
+                            .catch(err => console.error('Error fetching EDICT:', err));
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+    "mn_m1": {
+        "make": "Maas Neotek",
+        "model": "Mark I",
+        "power": 16,
+        "dynamic": 24,
+        "persistent": 2048,
+        "interfaces": ["GEIA"]
+    },
+    "mn_m2": {
+        "make": "Maas Neotek",
+        "model": "Mark II",
+        "power": 24,
+        "dynamic": 32,
+        "persistent": 3072,
+        "interfaces": ["GEIA"]
+    },
+    "mn_m3": {
+        "make": "Maas Neotek",
+        "model": "Mark III",
+        "power": 32,
+        "dynamic": 48,
+        "persistent": 4096,
+        "interfaces": ["GEIA"]
+    },
+    "mn_m4": {
+        "make": "Maas Neotek",
+        "model": "Mark IV",
+        "power": 48,
+        "dynamic": 64,
+        "persistent": 5120,
+        "interfaces": ["GEIA"]
+    }
+}

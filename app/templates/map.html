@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Location Map</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">    
+    <style>
+        #map {
+            height: 800px;
+            width: 100%;
+        }
+    </style>
+    <!-- Leaflet JS -->    
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- JavaScript to get current location and show on map -->
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>    
+</head>
+<body>
+
+<h2>Map</h2>
+<div id="map"></div>
+</body>
+</html>

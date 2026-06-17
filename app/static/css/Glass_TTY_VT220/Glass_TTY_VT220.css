@@ -1,0 +1,9 @@
+@font-face {
+    font-family: "Glass_TTY_VT220";
+	src: url("Glass_TTY_VT220.eot");
+	src: url("Glass_TTY_VT220.eot?#iefix") format("embedded-opentype"),
+	     url("Glass_TTY_VT220.woff2") format("woff2"),
+             url("Glass_TTY_VT220.woff") format("woff"),
+             url("Glass_TTY_VT220.ttf") format("truetype"),
+	     url("Glass_TTY_VT220.svg#Glass_TTY_VT220") format("svg");
+}

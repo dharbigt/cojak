@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllable: {{ syllable }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">"
+</head>
+<body>
+    <div class="radical-detail">
+        <div class="page-header">
+            <h1><a href="{{ url_for('syllable_index') }}">Cojak</a></h1>
+            <h2>Chinese Syllable: {{ syllable }}</h2>
+        </div>
+        {% if stroke_groups %}               
+            <div class="stroke-sections">
+                {% for group in stroke_groups %}
+                    <div class="stroke-marker">
+                    {{ group.stroke_count }}
+                    </div>
+                    <div class="character-grid">
+                        {% for entry in group.entries %}
+                            <div class="grid-item-wrapper">
+                                <a href="{{ url_for('zi_detail', codepoint=entry.kUnicode) }}"
+                                    class="grid-item"
+                                    title="{{ entry.kDefinition or 'No definition' }}">
+                                    {% if entry.pinyin_label %}
+                                        <div class="pinyin-label">{{ entry.pinyin_label }}</div>
+                                    {% endif %}
+                                    <div class="character">{{ entry.hanzi }}</div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-results">
+                <p>No characters found for this syllable.</p>
+            </div>
+        {% endif %}
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

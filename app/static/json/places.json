@@ -1,0 +1,194 @@
+[
+    {
+	"name": "Place de la Concorde",
+	"description": "A major public square in Paris, France, known for its historical significance and the Luxor Obelisk.",
+	"latitude": 48.8656,
+	"longitude": 2.3211
+    },
+    {
+	"name": "Piccadilly Circus",
+	"description": "A famous road junction and public space in London's West End, known for its video display and neon signs.",
+	"latitude": 51.5101,
+	"longitude": -0.1337
+    },
+    {
+	"name": "Times Square",
+	"description": "An iconic commercial intersection and neighborhood in Midtown Manhattan, New York City.",
+	"latitude": 40.7580,
+	"longitude": -73.9855
+    },
+    {
+	"name": "Rue Bourbon",
+	"description": "A historic street in the heart of New Orleans' French Quarter, famous for its vibrant nightlife.",
+	"latitude": 29.9574,
+	"longitude": -90.0644
+    },
+    {
+	"name": "Red Square",
+	"description": "A historic square in Moscow, Russia, separating the Kremlin from the merchant quarter.",
+	"latitude": 55.7539,
+	"longitude": 37.6208
+    },
+    {
+	"name": "Trafalgar Square",
+	"description": "A public square in central London, commemorating the Battle of Trafalgar.",
+	"latitude": 51.5080,
+	"longitude": -0.1281
+    },
+    {
+	"name": "Piazza San Marco",
+	"description": "The principal public square in Venice, Italy, known for St. Mark's Basilica.",
+	"latitude": 45.4340,
+	"longitude": 12.3388
+    },
+    {
+	"name": "Shibuya Crossing",
+	"description": "A popular scramble crossing in Tokyo, Japan, symbolizing the city's bustling energy.",
+	"latitude": 35.6595,
+	"longitude": 139.7005
+    },
+    {
+	"name": "Zócalo",
+	"description": "The main square in central Mexico City, surrounded by historic buildings.",
+	"latitude": 19.4326,
+	"longitude": -99.1332
+    },
+    {
+	"name": "Potsdamer Platz",
+	"description": "A historic square in Berlin, Germany, rebuilt after WWII.",
+	"latitude": 52.5096,
+	"longitude": 13.3750
+    },
+    {
+	"name": "St. Peter's Square",
+	"description": "A large plaza in front of St. Peter's Basilica in Vatican City.",
+	"latitude": 41.9022,
+	"longitude": 12.4539
+    },
+    {
+	"name": "Plaza Mayor",
+	"description": "A central plaza in Madrid, Spain, known for its symmetrical architecture.",
+	"latitude": 40.4155,
+	"longitude": -3.7074
+    },
+    {
+	"name": "Union Square",
+	"description": "A public plaza in San Francisco, USA, famous for shopping and entertainment.",
+	"latitude": 37.7879,
+	"longitude": -122.4074
+    },
+    {
+	"name": "Dam Square",
+	"description": "Amsterdam's town square, home to the Royal Palace and National Monument.",
+	"latitude": 52.3731,
+	"longitude": 4.8922
+    },
+    {
+	"name": "Tiananmen Square",
+	"description": "A large city square in Beijing, China, notable for historical events.",
+	"latitude": 39.9056,
+	"longitude": 116.3976
+    },
+    {
+	"name": "Grand Place",
+	"description": "The central square of Brussels, Belgium, known for its ornate guildhalls.",
+	"latitude": 50.8467,
+	"longitude": 4.3525
+    },
+    {
+	"name": "Old Town Square",
+	"description": "A historic square in Prague, Czech Republic, featuring various architectural styles.",
+	"latitude": 50.0870,
+	"longitude": 14.4208
+    },
+    {
+	"name": "Piazza del Duomo",
+	"description": "The main square of Florence, Italy, dominated by the Florence Cathedral.",
+	"latitude": 43.7731,
+	"longitude": 11.2560
+    },
+    {
+	"name": "Sultanahmet Square",
+	"description": "A historic area in Istanbul, Turkey, between Hagia Sophia and the Blue Mosque.",
+	"latitude": 41.0086,
+	"longitude": 28.9802
+    },
+    {
+	"name": "Gwanghwamun Plaza",
+	"description": "A public space in Seoul, South Korea, featuring statues of historic figures.",
+	"latitude": 37.5759,
+	"longitude": 126.9770
+    },
+    {
+	"name": "Federation Square",
+	"description": "A cultural precinct in Melbourne, Australia, known for its modern architecture.",
+	"latitude": -37.8179,
+	"longitude": 144.9690
+    },
+    {
+	"name": "Plaza de la Revolución",
+	"description": "A historic square in Havana, Cuba, notable for political rallies.",
+	"latitude": 23.1204,
+	"longitude": -82.3860
+    },
+    {
+	"name": "Marienplatz",
+	"description": "Munich's central square in Germany, famous for the Glockenspiel.",
+	"latitude": 48.1374,
+	"longitude": 11.5755
+    },
+    {
+	"name": "Puerta del Sol",
+	"description": "A busy public square and one of Madrid's best-known landmarks in Spain.",
+	"latitude": 40.4169,
+	"longitude": -3.7036
+    },
+    {
+	"name": "Plaza de Mayo",
+	"description": "The main square in Buenos Aires, Argentina, known for political significance.",
+	"latitude": -34.6081,
+	"longitude": -58.3700
+    },
+    {
+	"name": "Tahrir Square",
+	"description": "A major public town square in Cairo, Egypt, known for historical events.",
+	"latitude": 30.0444,
+	"longitude": 31.2357
+    },
+    {
+	"name": "Jamaa el Fna",
+	"description": "A famous square and marketplace in Marrakesh, Morocco.",
+	"latitude": 31.6258,
+	"longitude": -7.9891
+    },
+    {
+	"name": "Nelson Mandela Square",
+	"description": "A public square in Johannesburg, South Africa, featuring a statue of Nelson Mandela.",
+	"latitude": -26.1076,
+	"longitude": 28.0540
+    },
+    {
+	"name": "Praça da Sé",
+	"description": "A historical square in São Paulo, Brazil, marked by the São Paulo Cathedral.",
+	"latitude": -23.5505,
+	"longitude": -46.6333
+    },
+    {
+	"name": "Gateway of India Plaza",
+	"description": "A waterfront monument and plaza in Mumbai, India.",
+	"latitude": 18.9220,
+	"longitude": 72.8347
+    },
+    {
+	"name": "Merdeka Square",
+	"description": "A square in Jakarta, Indonesia, home to the National Monument.",
+	"latitude": -6.1751,
+	"longitude": 106.8271
+    },
+    {
+	"name": "Las Vegas Strip",
+	"description": "The strip! In Las Vegas!",
+	"latitude": 36.1147,
+	"longitude": -115.1728
+    }
+]

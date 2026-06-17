@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unihan Explorer</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/normal.css') }}"
+    />
+  </head>
+  <body data-initial-row="{{ initial_row_id or '' }}">
+    <div class="page-header">
+      <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+      <h2 id="cojak-subtitle">Unicode/Hanzi Search: Loading…</h2>
+    </div>
+    <div class="tier-spacer">&nbsp;</div>        
+    <section class="unihan-slider" id="unihanSlider" aria-live="polite">
+      <button
+        class="unihan-nav"
+        data-direction="prev"
+        aria-label="Show previous Hanzi"
+        type="button"
+      >
+        ←
+      </button>
+
+      <div class="unihan-window">
+        <ul class="unihan-track" id="unihanTrack"></ul>
+        <div class="unihan-viewfinder" aria-hidden="true"></div>
+      </div>
+
+      <button
+        class="unihan-nav"
+        data-direction="next"
+        aria-label="Show next Hanzi"
+        type="button"
+      >
+        →
+      </button>
+    </section>
+    <div class="tier-spacer">&nbsp;</div>      
+    <section class="unihan-detail" aria-live="polite">
+      <div class="unihan-char-display" id="unihanCharDisplay">—</div>
+      <div class="unihan-info">
+        <table>
+          <tbody id="unihanDetail">
+            <tr>
+              <th scope="row">Radical</th>
+              <td data-detail="radical">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Definition</th>
+              <td data-detail="definition">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Strokes (excl. radical)</th>
+              <td data-detail="strokes-without">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Strokes (incl. radical)</th>
+              <td data-detail="strokes-with">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Chinese</th>
+              <td data-detail="mandarin">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Cantonese</th>
+              <td data-detail="cantonese">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Japanese On</th>
+              <td data-detail="japanese-on">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Japanese Kun</th>
+              <td data-detail="japanese-kun">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Korean</th>
+              <td data-detail="korean">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Vietnamese</th>
+              <td data-detail="vietnamese">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="tier-spacer">&nbsp;</div>
+
+    <section class="cedict-entries" aria-live="polite">
+      <div id="cedictPrimary"></div>
+      <div id="cedictSecondary"></div>
+      <p id="cedictEmpty" class="cedict-empty">No CEDICT entries found.</p>
+    </section>
+
+    <div class="tier-spacer">&nbsp;</div>      
+
+    {% include 'footer.html' %}
+
+    <script
+      src="{{ url_for('static', filename='js/unihan-slider.js') }}"
+      defer
+    ></script>
+  </body>
+</html>

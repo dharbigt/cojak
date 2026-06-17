@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or 'Unihan Radical Index' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="radical-index-container">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>{{ title or 'Unihan Hanzi Radical Chart' }}</h2>
+        </div>
+        <div class="stroke-sections">
+            {% for group in stroke_groups %}
+                <div class="stroke-marker">
+                    {{ group.stroke_count }}
+                </div>
+                {% for radical in group.radicals %}
+                    <div class="grid-item-wrapper">
+                        <a href="{{ url_for('radical_detail', radical_id=radical.kRadicalID) }}" 
+                           class="grid-item {% if radical.kSimplifiedVariant %}simpable{% elif radical.kTraditionalVariant %}tradable{% endif %}"
+                           title="{% if radical.mandarin %}[{{ radical.mandarin }}] {% endif %}{{ radical.kDefinition or '' }}">
+                            {% if radical.mandarin %}
+                                <div class="pinyin-label">{{ radical.mandarin.split()[0] }}</div>
+                            {% endif %}
+                            <div class="character">{{ radical.hanzi }}</div>
+                        </a>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="name-index-container">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>{{ title }}</h2>
+        </div>
+        
+        <div class="stroke-sections">
+            {% for strokes in stroke_groups.keys() | sort %}
+                <div class="stroke-marker">
+                    {{ strokes }}
+                </div>
+                
+                                {% for name in stroke_groups[strokes] %}
+                    <div class="grid-item-wrapper">
+                        <a href="/zi/{{ name.unicode }}" class="grid-item" title="({{ name.percentage }}%) {{ name.definition }}">
+                            {% if name.mandarin %}
+                                <div class="pinyin-label">{{ name.mandarin }}</div>
+                            {% endif %}
+                            <div class="character">{{ name.unicode | unicode_to_char }}</div>
+                            {% if index_type == 'agn' %}
+                                <div class="gender-bars">
+                                    <div class="gender-bar-female" style="width: {{ name.female_bar_width }}%"></div>
+                                    <div class="gender-bar-male" style="width: {{ name.male_bar_width }}%"></div>
+                                </div>
+                            {% else %}
+                                <div class="frequency-bar" style="background-color: {% if name.bar_color == 'dustyrose' %}var(--dustyrose){% else %}var(--liddell){% endif %}; width: {{ name.bar_width }}%"></div>
+                            {% endif %}
+                        </a>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+</body>
+</html>

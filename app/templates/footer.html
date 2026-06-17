@@ -1,0 +1,84 @@
+<footer class="page-footer">
+    <div class="footer-search">
+        <form method="GET" action="{{ url_for('search') }}" class="search-form">
+            <label for="search-input">Search:</label>
+            <input type="text" id="search-input" name="term" placeholder="Enter search term" required />
+            <select name="mode" class="search-mode">
+                <option value="character_lookup">Unicode Ideogram</option>
+                <option value="code_lookup">Unicode Hex Character</option>
+                <option value="kMandarin_lookup">Mandarin (Pinyin with tone numbers)</option>
+                <option value="kMandarin_lookup_notones">Mandarin (Pinyin without tone numbers)</option>
+                <option value="kCantonese_lookup">Cantonese (with tone numbers)</option>
+                <option value="kCantonese_lookup_notones">Cantonese (without tone numbers)</option>
+                <option value="kJapaneseOn_lookup">JapaneseOn (Romaji)</option>
+                <option value="kJapaneseKun_lookup">JapaneseKun (Romaji)</option>
+                <option value="kKorean_lookup">Korean</option>
+                <option value="kVietnamese_lookup">Vietnamese</option>
+                <option value="kDefinition_lookup">English definition</option>
+            </select>
+            <button type="submit" class="search-button">Submit</button>
+        </form>
+    </div>
+    <p>
+        <a href="{{ url_for('radical_index') }}">Unihan Radical Chart</a>
+        <span style="color: var(--dusty-sun);">|</span>
+        <a href="{{ url_for('kangxi_index') }}">Kangxi Radical Chart</a>
+        <span style="color: var(--dusty-sun);">|</span>
+        <a href="{{ url_for('cjk_index') }}">CJK Radical Chart</a>
+    </p>
+    <p>
+      <a href="{{ url_for('radk_index') }}">Form Index</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('syllable_index') }}">Chinese Syllable Index</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('convert') }}">Unicode Conversion</a>
+    </p>
+    <p>
+      <a href="{{ url_for('surname_index') }}">Surnames</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('gn_index') }}">Given Names</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('bgn_index') }}">Boys' Given Names</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('ggn_index') }}">Girls' Given Names</a>
+      <span style="color: var(--dusty-sun);">|</span>      
+      <a href="{{ url_for('agn_index') }}">Ambigender Given Names</a>
+    </p>    
+    <p>
+      <a href="{{ url_for('zi_today') }}">Character of the Day</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('zi_random') }}">Random Character</a>
+    </p>
+    <p>
+      <a href="{{ url_for('donate') }}">Donate</a>
+      <span style="color: var(--dusty-sun);">|</span>
+      <a href="{{ url_for('about') }}">About</a>
+    </p>    
+    <div>&nbsp;</div>
+    <p>
+      HKS Grade Level Index (Traditional):
+      <a href="{{ url_for('school_index', grade=1) }}">1</a>
+      <a href="{{ url_for('school_index', grade=2) }}">2</a>
+      <a href="{{ url_for('school_index', grade=3) }}">3</a>
+      <a href="{{ url_for('school_index', grade=4) }}">4</a>
+      <a href="{{ url_for('school_index', grade=5) }}">5</a>
+      <a href="{{ url_for('school_index', grade=6) }}">6</a>
+       - USENET Frequency Index (Traditional):
+      <a href="{{ url_for('usenet_index', frequency=1) }}">1</a>
+      <a href="{{ url_for('usenet_index', frequency=2) }}">2</a>
+      <a href="{{ url_for('usenet_index', frequency=3) }}">3</a>
+    </p>    
+    <p>
+      HKS Grade Level Index (Simplified):
+      <a href="{{ url_for('school_index', grade=1, mode='simplified') }}">1</a>
+      <a href="{{ url_for('school_index', grade=2, mode='simplified') }}">2</a>
+      <a href="{{ url_for('school_index', grade=3, mode='simplified') }}">3</a>
+      <a href="{{ url_for('school_index', grade=4, mode='simplified') }}">4</a>
+      <a href="{{ url_for('school_index', grade=5, mode='simplified') }}">5</a>
+      <a href="{{ url_for('school_index', grade=6, mode='simplified') }}">6</a>
+       - USENET Frequency Index (Simplified):
+      <a href="{{ url_for('usenet_index', frequency=1, mode='simplified') }}">1</a>
+      <a href="{{ url_for('usenet_index', frequency=2, mode='simplified') }}">2</a>
+      <a href="{{ url_for('usenet_index', frequency=3, mode='simplified') }}">3</a>
+    </p>                    
+</footer>

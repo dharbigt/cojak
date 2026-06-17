@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Cojak</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="about-page">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>About Cojak</h2>
+        </div>
+        <div class="content-container">
+            <div class="textonly-content">
+                <h4>Cojak (Chinese Orthography including Japanese And Korean)</h4>
+                <h5>Version {{ rev }}</h5>
+                <p>
+                It is a Chinese dictionary, a Japanese dictionary, and a Hanzi dictionary among its other uses.
+                </p>         
+                <p>
+                This site is best viewed with a font that includes as many hanzi glyphs as possible.  I suggest SimSun (Founder Extended), which has over 60,000 glyphs.  Because of its restricted license, I cannot make this font available here, but you may be able to find it as a TrueType font file if you search for <a href="http://www.google.com/search?q=%22SURSONG.TTF%22">SURSONG.TTF</a> on the WWW.
+                </p>
+                <p>
+                Interface design and programming is by <a href="mailto:ajax@pobox.com">Benjamin C. Kite</a>.  It is made available under a <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons License</a> and is Copyright (C) 2004-2025 Benjamin C. Kite.  Suggestions, corrections and comments are welcome and encouraged.
+                </p>
+                <p>
+                Hanzi data (character data and radical folding information) is made available by the Unicode consortium.  Licence and further information is available <a href="http://www.unicode.org/terms_of_use.html">here</a>.
+                </p>
+                <p>
+                CEDICT definition data is made available by and is under copyright of Paul Andrew Denisowki.  License and further information is available <a href="http://www.mandarintools.com/cedict.html">here</a>.
+                </p>
+                <p>
+                Radical form and composition data is made available by and is under copyright of Jim Breen of Monash University.  License and further information is available <a href="http://www.csse.monash.edu.au/groups/edrdg/licence.html">here</a>.
+                </p>
+             </div>
+        </div>
+    {% include 'footer.html' %}
+</body>
+</html>

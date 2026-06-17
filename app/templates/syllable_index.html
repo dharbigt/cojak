@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="syllable-index-container">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>{{ title }}</h2>
+        </div>
+        
+        <div class="stroke-sections">
+            <div class="table-wrapper">
+                <table class="syllable-table">
+                    <thead>
+                        <tr>
+                            {% for final in finals_tier1 %}
+                                <th>{{ final }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in table_data_tier1 %}
+                            <tr>
+                                {% for syllable_cell in row %}
+                                    <td>
+                                        {% if syllable_cell.exists %}
+                                            <a href="{{ url_for('syllable_detail', syllable=syllable_cell.text) }}">{{ syllable_cell.text }}</a>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+                <div class="tier-spacer"></div>
+                
+                <table class="syllable-table">
+                    <thead>
+                        <tr>
+                            {% for final in finals_tier2 %}
+                                <th>{{ final }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in table_data_tier2 %}
+                            <tr>
+                                {% for syllable_cell in row %}
+                                    <td>
+                                        {% if syllable_cell.exists %}
+                                            <a href="{{ url_for('syllable_detail', syllable=syllable_cell.text) }}">{{ syllable_cell.text }}</a>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+</body>
+</html>

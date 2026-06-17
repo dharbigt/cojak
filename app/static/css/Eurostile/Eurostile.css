@@ -1,0 +1,17 @@
+@font-face {
+    font-family: "Eurostile";
+	src: url("EurostileURW.eot");
+	src: url("EurostileURW.eot?#iefix") format("embedded-opentype"),
+             url("EurostileURW.woff") format("woff"),
+             url("EurostileURW.ttf") format("truetype"),
+	     url("EurostileURW.svg#EurostileURW") format("svg");
+}
+@font-face {
+    font-family: "EurostileBold";
+	src: url("EurostileBoldURW.eot");
+	src: url("EurostileBoldURW.eot?#iefix") format("embedded-opentype"),
+	     url("EurostileBoldURW.woff2") format("woff2"),
+             url("EurostileBoldURW.woff") format("woff"),
+             url("EurostileBoldURW.ttf") format("truetype"),
+	     url("EurostileBoldURW.svg#EurostileBoldURW") format("svg");
+}

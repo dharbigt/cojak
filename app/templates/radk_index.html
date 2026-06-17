@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="radical-index-container">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>{{ title }}</h2>
+        </div>
+        
+        <div class="stroke-sections">
+            {% for group in stroke_groups %}
+                <div class="stroke-marker">
+                    {{ group.stroke_count }}
+                </div>
+                <div class="character-grid">
+                    {% for radical in group.radicals %}
+                        <div class="grid-item-wrapper">
+                            <a href="{{ url_for('radk_detail', runicode=radical.rUnicode) }}"
+                               class="grid-item"
+                               title="{{ radical.kDefinition or 'No definition' }}">
+                                {% if radical.kMandarin %}
+                                    <div class="pinyin-label">{{ radical.kMandarin.split()[0] }}</div>
+                                {% endif %}
+                                <div class="character">{{ radical.hanzi }}</div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

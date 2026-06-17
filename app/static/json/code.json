@@ -1,0 +1,18 @@
+[
+    "mn_scan": {
+        "make":         "Maas Neotek",
+        "name":         "Field Scanner",
+        "description":  "Scans for Wired Ports",
+        "size":         512,
+    },
+    "mn_signal": {
+        "make":         "Maas Neotek",
+        "name":         "Signal Analyzer",
+        "size":         512,
+    },
+    "mn_protocol": {
+        "make":         "Maas Neotek",
+        "name":         "Protocol Sniffer",
+        "size":         512,
+    },
+]

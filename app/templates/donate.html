@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Cojak</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="donate-page">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>Support Cojak</h2>
+        </div>
+        <div class="content-container">
+            <div class="textonly-content">
+                <h4>Cojak (Chinese Orthography including Japanese And Korean)</h4>
+                <h5>Version {{ rev }}</h5>
+                <p>
+                    Your donation is used for hosting fees only to make this resource available to everyone.
+                </p>
+                <p>
+                   100% of your donation is deposited directly into the account of the web hosting service provider. One dollar goes a long way, so please consider this small donation.
+                </p>
+                <p>
+                   Click <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&no_shipping=1&no_note=1&x=21&y=16&item_name=Personal+Bandwidth+Account+%27420A-BFCA59BB%27&business=micropay%40NearlyFreeSpeech.NET&item_number=420A-BFCA59BB">here</a> to donate.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+</body>
+</html>

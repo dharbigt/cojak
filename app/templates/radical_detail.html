@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unicode Hanzi Radical: {{ radical.hanzi }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/normal.css') }}">
+</head>
+<body>
+    <div class="radical-detail">
+        <div class="page-header">
+            <h1><a href="{{ url_for('radical_index') }}">Cojak</a></h1>
+            <h2>Unicode Hanzi Radical: {{ radical.kRadicalID }} ({{ radical.hanzi }})</h2>
+        </div>
+        <div class="tier-spacer">&nbsp;</div>      
+        <section class="zi-slider">
+            <button class="zi-nav" id="prev-radical" aria-label="Previous radical" type="button">←</button>
+            <div class="zi-window">
+                <ul class="zi-track" id="radical-slider-track"></ul>
+                <div class="zi-viewfinder" aria-hidden="true"></div>
+            </div>
+            <button class="zi-nav" id="next-radical" aria-label="Next radical" type="button">→</button>
+        </section>
+        <div class="tier-spacer">&nbsp;</div>      
+        <div class="radical-header">
+            <div class="radical-char-display">{{ radical.hanzi }}</div>
+            <div class="radical-info">
+                <table>
+                    <tbody>
+                        {% if radical.mandarin %}
+                            <tr>
+                                <th scope="row">Chinese</th>
+                                <td>
+                                    {% set syllables = radical.mandarin.split() %}
+                                    {% for syllable in syllables %}
+                                        {% set syllable_no_tones = syllable.lower().replace('ā', 'a').replace('á', 'a').replace('ǎ', 'a').replace('à', 'a').replace('ē', 'e').replace('é', 'e').replace('ě', 'e').replace('è', 'e').replace('ī', 'i').replace('í', 'i').replace('ǐ', 'i').replace('ì', 'i').replace('ō', 'o').replace('ó', 'o').replace('ǒ', 'o').replace('ò', 'o').replace('ū', 'u').replace('ú', 'u').replace('ǔ', 'u').replace('ù', 'u').replace('ǖ', 'v').replace('ǘ', 'v').replace('ǚ', 'v').replace('ǜ', 'v') %}
+                                        <a href="{{ url_for('syllable_detail', syllable=syllable_no_tones) }}" style="color: var(--liddell); text-decoration: none;">{{ syllable }}</a>{% if not loop.last %} {% endif %}
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                        {% endif %}                        
+                        <tr>
+                            <th scope="row">Radical ID</th>
+                            <td>{{ radical.kRadicalID }}</td>
+                        </tr>
+                        {% if radical.alternate_forms %}
+                            <tr>
+                                <th scope="row">Alternate forms</th>
+                                <td>{{ radical.alternate_forms|join(' ') }}</td>
+                            </tr>
+                        {% endif %}
+                        <tr>
+                            <th scope="row">Strokes</th>
+                            <td>{{ radical.kRadicalStrokes }}</td>
+                        </tr>
+                        {% if radical.kDefinition %}
+                            <tr>
+                                <th scope="row">Definition</th>
+                                <td>{{ radical.kDefinition }}</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>       
+        {% if stroke_groups %}               
+            <div class="stroke-sections">
+                {% for group in stroke_groups %}
+                    <div class="stroke-marker">
+                    {{ group.stroke_count }}
+                    </div>
+                    <div class="character-grid">
+                        {% for hanzi in group.hanzi %}
+                            <div class="grid-item-wrapper">
+                                <a href="{{ url_for('zi_detail', codepoint=hanzi.kUnicode) }}"
+                                    class="grid-item {% if hanzi.kSimplifiedVariant %}simpable{% elif hanzi.kTraditionalVariant %}tradable{% endif %}"
+                                    title="{% if hanzi.mandarin %}{{ hanzi.mandarin }} — {% endif %}{{ hanzi.kDefinition or 'No definition' }}">
+                                    {% if hanzi.mandarin %}
+                                        <div class="pinyin-label">{{ hanzi.mandarin.split()[0] }}</div>
+                                    {% endif %}
+                                    <div class="character">{{ hanzi.hanzi }}</div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-results">
+                <p>No characters found for this radical.</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% include 'footer.html' %}
+    <script src="{{ url_for('static', filename='js/radical-slider.js') }}"></script>
+</body>
+</html>

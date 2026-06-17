@@ -1,0 +1,142 @@
+[
+    {
+        "name": "AMS-IX (Amsterdam)",
+        "description": "Amsterdam Internet Exchange, one of the largest internet exchanges globally, handling massive amounts of internet traffic.",
+        "latitude": 52.3702,
+        "longitude": 4.8952,
+        "country_code": "NL"
+    },
+    {
+        "name": "LINX (London)",
+        "description": "London Internet Exchange, a key peering hub for Europe, connecting numerous networks in the UK and beyond.",
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "country_code": "GB"
+    },
+    {
+        "name": "DE-CIX (Frankfurt)",
+        "description": "The Frankfurt exchange point of Deutscher Commercial Internet Exchange, one of the largest by traffic volume.",
+        "latitude": 50.1109,
+        "longitude": 8.6821,
+        "country_code": "DE"
+    },
+    {
+        "name": "IX.br (São Paulo)",
+        "description": "One of the major internet exchange points in South America, facilitating extensive traffic in Brazil and the region.",
+        "latitude": -23.5505,
+        "longitude": -46.6333,
+        "country_code": "BR"
+    },
+    {
+        "name": "Equinix (Ashburn, VA)",
+        "description": "Located in Ashburn, Virginia, this peering hub handles a significant portion of the world's internet traffic.",
+        "latitude": 39.0438,
+        "longitude": -77.4874,
+        "country_code": "US"
+    },
+    {
+        "name": "Equinix (Palo Alto, CA)",
+        "description": "A critical peering point on the West Coast of the United States, connecting many networks and ISPs.",
+        "latitude": 37.4419,
+        "longitude": -122.1430,
+        "country_code": "US"
+    },
+    {
+        "name": "NYIIX (New York, NY)",
+        "description": "New York Internet Exchange, a major peering point for the northeastern United States.",
+        "latitude": 40.7128,
+        "longitude": -74.0060,
+        "country_code": "US"
+    },
+    {
+        "name": "Moscow IX (Moscow)",
+        "description": "Key peering nexus for Russia and Eastern Europe, handling a large amount of internet traffic from the region.",
+        "latitude": 55.7558,
+        "longitude": 37.6173,
+        "country_code": "RU"
+    },
+    {
+        "name": "HKIX (Hong Kong)",
+        "description": "Hong Kong Internet Exchange, a critical peering point for Asia, connecting numerous networks from the region.",
+        "latitude": 22.3964,
+        "longitude": 114.1095,
+        "country_code": "HK"
+    },
+    {
+        "name": "JPNAP (Tokyo)",
+        "description": "A leading internet exchange point in Japan, facilitating substantial traffic flow across Asia.",
+        "latitude": 35.6824,
+        "longitude": 139.7690,
+        "country_code": "JP"
+    },
+    {
+        "name": "SGIX (Singapore)",
+        "description": "Singapore Internet Exchange, a major peering hub for Southeast Asia.",
+        "latitude": 1.3521,
+        "longitude": 103.8198,
+        "country_code": "SG"
+    },
+    {
+        "name": "Any2 (Los Angeles)",
+        "description": "A significant peering nexus on the West Coast of the US, part of the CoreSite network.",
+        "latitude": 34.0522,
+        "longitude": -118.2437,
+        "country_code": "US"
+    },
+    {
+        "name": "Netnod (Stockholm)",
+        "description": "Key peering point in Stockholm, Sweden, facilitating traffic for the Nordic region and Europe.",
+        "latitude": 59.3293,
+        "longitude": 18.0686,
+        "country_code": "SE"
+    },
+    {
+        "name": "TorIX (Toronto)",
+        "description": "Toronto Internet Exchange, a major internet exchange point in Canada.",
+        "latitude": 43.6532,
+        "longitude": -79.3832,
+        "country_code": "CA"
+    },
+    {
+        "name": "MSK-IX (Moscow)",
+        "description": "Another significant Moscow internet exchange, focusing on Russia's internal and external internet traffic.",
+        "latitude": 55.7558,
+        "longitude": 37.6173,
+        "country_code": "RU"
+    },
+    {
+        "name": "BBIX (Tokyo)",
+        "description": "A major Japanese internet exchange point, providing connectivity for networks across Japan and Asia.",
+        "latitude": 35.6895,
+        "longitude": 139.6917,
+        "country_code": "JP"
+    },
+    {
+        "name": "France-IX (Paris)",
+        "description": "A critical internet exchange point in Paris, connecting ISPs and networks across Europe.",
+        "latitude": 48.8566,
+        "longitude": 2.3522,
+        "country_code": "FR"
+    },
+    {
+        "name": "KIXP (Nairobi)",
+        "description": "Kenya Internet Exchange Point, the leading exchange in East Africa, facilitating regional traffic.",
+        "latitude": -1.2921,
+        "longitude": 36.8219,
+        "country_code": "KE"
+    },
+    {
+        "name": "IXPN (Lagos)",
+        "description": "Internet Exchange Point of Nigeria, one of the largest exchanges in West Africa.",
+        "latitude": 6.5244,
+        "longitude": 3.3792,
+        "country_code": "NG"
+    },
+    {
+        "name": "Mumbai IX (Mumbai)",
+        "description": "A key internet exchange in Mumbai, India, supporting extensive internet traffic across South Asia.",
+        "latitude": 19.0760,
+        "longitude": 72.8777,
+        "country_code": "IN"
+    }
+]
