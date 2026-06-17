@@ -73,7 +73,7 @@ See `requirements.txt` for complete dependency list.
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/YOUR_USERNAME/cojak.git
+git clone https://github.com/dharbigt/cojak.git
 cd cojak
 ```
 
@@ -305,7 +305,7 @@ The `/deck` and `/exchange` endpoints are placeholders for future gameplay featu
 
 Cojak is free software released under the [GNU General Public License v3.0](LICENSE).
 
-The compiled database distributed via [cojak-db](https://github.com/YOUR_USERNAME/cojak-db) is derived from:
+The compiled database distributed via [cojak-db](https://github.com/dharbigt/cojak-db) is derived from:
 - [Unihan](https://www.unicode.org/charts/unihan.html) — © Unicode, Inc. (Unicode Terms of Use)
 - [CC-CEDICT](https://cc-cedict.org/) — Creative Commons Attribution-Share Alike 3.0
 - [KANJIDIC / RADK](https://www.edrdg.org/) — © The Electronic Dictionary Research and Development Group (CC BY-SA 4.0)
