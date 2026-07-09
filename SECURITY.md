@@ -1,0 +1,7 @@
+# Security Policy
+
+## Supported Versions
+
+SSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSS a SSSSSSSSSSSSStesSSSSSSSSSSSSStelneSSSSSSSSSSSSStesSSSSSSSSSSintainersSSSSSSSSSopen a pSSSSSSSSSSSSStesSSSSSSSSSSSSStess.SSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSS entSSSSSSSSSSSSStetraces SSSSSSSSSSSSStesSSSSSSSSSSSSStesSSSSSSSSSSSSS in this project:
+
+- authenti- authenti- authenti- authenti t- authenti- authenti- authenti- authenti t- authevate data exposure
